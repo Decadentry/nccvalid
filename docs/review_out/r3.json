@@ -1,0 +1,35 @@
+{
+  "Summary": "The note introduces nccvalid, an open Python library for validating biomarker discovery pipelines in matched nested case-control studies by re-running the entire pipeline within matched-set resamples (bootstrap optimism, grouped CV, within-set permutation), together with matched and lag-stratified AUCs. Simulations based on a published pancreatic-cancer metabolomics design and a public urinary-biomarker dataset illustrate optimism, invalid DeLong testing after selection, and the relative behaviour of internal validation estimators.",
+  "Strengths": [
+    "Concise, well-scoped note with a clear statement of aim (a tested tool, not a new statistical theory).",
+    "Careful framing that the motivating study's data were not used and its results are not judged.",
+    "Good balance of methods, simulation and a real-data positive control in four pages; limitations are candid.",
+    "Open MIT code, tests across Python versions, scripted data fetching respecting the data licence."
+  ],
+  "Weaknesses": [
+    "No positioning against existing software for nested/grouped resampling and optimism correction (e.g. rms::validate, caret/mlr3/tidymodels, scikit-learn group splitters); the reader cannot tell what is new relative to assembling these.",
+    "No minimal usage example or API overview, which is the main thing readers of a software note need.",
+    "Key methodological references are missing: stability selection (Meinshausen and Buhlmann), .632+ bootstrap (Efron and Tibshirani), and ROC/AUC methodology for matched case-control designs (e.g. Janes and Pepe).",
+    "The title's 'honest' and an abstract built around a named study's design may read as implicit criticism despite the disclaimer; neutral wording would serve the tool better.",
+    "Ambiguities: 'Choices the paper does not state are ours' (which paper?), 'removed about a third of the optimism' (AUC or gain?), and unexplained process remarks ('methods review', 'results/*.json').",
+    "Dense run-on sentences in Methods (fit_pipeline description) and placeholder DOI in Availability."
+  ],
+  "Originality": 2,
+  "Quality": 3,
+  "Clarity": 2,
+  "Significance": 2,
+  "Questions": [
+    "What does nccvalid offer beyond combining grouped resampling from existing libraries with a custom pipeline wrapper?",
+    "Can you add a short code example reproducing one E5 result?",
+    "Does matched_auc coincide with an established estimator for matched case-control ROC, and if so which?",
+    "Why 'honest' in the title?"
+  ],
+  "Limitations": "As stated by the authors, plus: no comparison with existing tools, and evaluation largely confined to one simulated design. Minimal societal risk; disclaimer present.",
+  "Ethical Concerns": false,
+  "Soundness": 3,
+  "Presentation": 2,
+  "Contribution": 2,
+  "Overall": 5,
+  "Confidence": 4,
+  "Decision": "Accept"
+}

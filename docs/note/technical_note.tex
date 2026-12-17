@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\captionsetup{font=small}
+\hypersetup{colorlinks=true,linkcolor=TealBlue,citecolor=TealBlue,urlcolor=TealBlue}
+\title{\textbf{nccvalid}: honest internal validation of biomarker discovery\\in matched nested case-control studies\\[2pt]\large Technical note, software version 1.0.0}
+\author{Hossein Boustani Hezarani\\\small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Pre-diagnostic biomarker studies combine few future cases, matched controls and hundreds of candidate molecules. A common pipeline screens candidates with covariate-adjusted logistic models, selects with LASSO across bootstrap resamples, refits a logistic model and reports the area under the ROC curve (AUC) on the same samples, often with DeLong's test against a base model. nccvalid is an open Python library that makes the whole pipeline refittable, so that it can be re-run inside resamples of matched sets (bootstrap optimism, grouped cross-validation, within-set permutation), and adds matched (within-set) and lag-stratified AUCs. In 120 simulated null studies resembling the design of Borgm\"astars et al.\ (82 matched pairs, 408 candidates, no real candidate), the apparent AUC of base plus selected features averaged 0.856 against 0.603 in new data; DeLong's test rejected in 96.7\% of studies; grouped cross-validation matched the external value on average (gain in AUC $-0.083$ vs $-0.081$) while the whole-pipeline bootstrap removed about a third of the optimism in the gain. On public urinary biomarker data (Debernardi et al.), three real markers hidden among 97 synthetic noise columns were recovered with grouped-CV AUC 0.899. Research and education use only; not a medical device.
+\end{abstract}
+
+\section{Background}
+Blood samples stored in population biobanks allow nested case-control studies of molecules measured months to years before a cancer diagnosis. Borgm\"astars et al.\ studied 82 future pancreatic cancer cases and 82 matched controls from the Northern Sweden Health and Disease Study with 408 metabolites \cite{borgmastars2024}. Twelve metabolites reached nominal $p<0.05$ in covariate-adjusted logistic models (none after FDR control); three were selected in at least 70\% of 500 LASSO fits on bootstrap resamples of case-control sets; a logistic model with these metabolites, covariates and CA~19-9 had AUC 0.784 against 0.681 without them (DeLong $p=0.007$). The authors stated that external validation is needed. Related Ume\aa{} work studied CA~19-9 and stromal markers before diagnosis \cite{mason2022}, and a five-biobank metabolomics study found no robust early markers \cite{fest2019}.
+
+Data-driven steps evaluated on the same data inflate performance \cite{harrell1996,ambroise2002}, and DeLong's test \cite{delong1988} is not valid for nested models \cite{demler2012,pepe2013}. These points are known; the aim here is a tested tool that applies them to the matched design end to end. The NSHDS data are not public and were not used; nothing here re-analyses or judges the published results.
+
+\section{Methods}
+\textbf{Pipeline.} \texttt{fit\_pipeline} standardises the data, screens each candidate with a score test in a logistic model with the covariates (asymptotically equivalent to the Wald test), fits an L1-penalised logistic model (FISTA) on the screened candidates with unpenalised covariates and fixed markers, repeats it on bootstrap resamples of matched sets at a lambda chosen once by grouped 5-fold cross-validated deviance (lambda.min), keeps candidates selected in $\ge70\%$ of resamples, and refits unpenalised base and full models. Choices that Borgm\"astars et al.\ do not state (lambda rule, resample counts, screening test) are ours; unlike their study, all covariates and fixed markers are forced into the LASSO. \texttt{matched\_auc} counts every case--control comparison within a set (1:M allowed), ties as one half.
+
+\textbf{Validation.} \texttt{bootstrap\_optimism} refits the whole pipeline on resamples of matched sets (copies of a set stay in one lambda-CV fold) and subtracts the mean optimism \cite{harrell1996}. \texttt{grouped\_cv} refits it in each training split of repeated K-fold CV over sets. \texttt{permutation\_null} permutes candidate rows (or labels) within sets. \texttt{matched\_auc} is the share of case-control comparisons within sets won by the case; \texttt{auc\_by\_lag} stratifies it by time from sample to diagnosis with set-bootstrap CIs. The package also provides DeLong and likelihood-ratio tests, conditional logistic regression for 1:M sets and a simulator.
+
+\textbf{Simulation.} 82 matched pairs, 408 candidates in correlated blocks ($\rho=0.3$) with a shared within-set component (ICC 0.2); covariates age, sex and sample year (matched), BMI and smoking (with effects), fasting; a CA~19-9-like marker shifted by $1.5\,\mathrm{SD}\times e^{-\mathrm{lag}/3\,\mathrm{y}}$ in cases; case lags uniform on 0.13--5.2 years. These are our assumptions. Each fitted model was also evaluated in a new matched sample of 4,000 sets from the same process (``external''). E1: 120 null studies (10 whole-pipeline bootstrap resamples, one grouped 5-fold CV, 30 stability resamples). E2: three real candidates (0.3 or 0.5 SD, constant or fading with $\tau=2$ y). E3: 82, 164, 328 sets. E4: lag-stratified matched AUC. E6: DeLong vs likelihood-ratio test for nested models without selection (2,000 replicates, $n=164$). E1b, E1c and the E4 replicates were added after the pre-specified experiments. All numbers are read from the result files in the repository; a simulated null study with whole-pipeline bootstrap and CV took about 15\,s on two CPU cores.
+
+\textbf{Public data (E5).} Debernardi et al.\ S1 Data (590 urine samples, CC BY 4.0) \cite{debernardi2020}: controls vs pancreatic ductal adenocarcinoma (PDAC), 1:1 matched on sex and age ($\pm5$ y, greedy, 118 pairs); covariates age, sex, log creatinine; candidates log LYVE1, REG1B, TFF1 and 97 synthetic standard-normal noise columns. These are at-diagnosis samples.
+
+\section{Results}
+\begin{table}[h]\centering\small
+\caption{E1, 120 simulated null studies: means over studies (Monte Carlo SE of each mean 0.002--0.005).}
+\begin{tabular}{lcc}\toprule
+Estimate & AUC base + selected & Gain over base \\\midrule
+Apparent (same data) & 0.856 & +0.145\\
+Whole-pipeline bootstrap, corrected & 0.744 & +0.067\\
+Grouped 5-fold CV & 0.587 & $-$0.083\\
+External (4,000 new sets) & 0.603 & $-$0.081\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Null (E1).} On average 12.6 candidates passed screening (3.1\% of null features, the test being conservative under the within-set component) and 10.4 were selected. DeLong $p<0.05$ occurred in 96.7\% of studies and likelihood-ratio $p<0.05$ in 98.3\%. Grouped CV matched the external gain on average; study by study the agreement was poor (correlation $-0.38$, RMSE 0.062), since CV estimates the performance of the procedure. The bootstrap-corrected gain stayed positive in 91\% of studies (CV 3\%, external 0\%) (Fig.~\ref{fig:e1}). With lambda.1se (E1c, 60 studies) 11.2 candidates were selected and the apparent gain was +0.148 (external $-0.082$). With the final model capped at the three most stable candidates (E1b), the apparent gain was +0.069 (5--95\%: +0.039 to +0.104), grouped CV $-0.052$ and external $-0.049$; DeLong $p<0.05$ in 75\%.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.92\linewidth]{../figures/e1_null_auc.png}
+\caption{E1: apparent, bootstrap-corrected, grouped-CV and external AUC (left) and gain in AUC (right) in 120 simulated null studies.}\label{fig:e1}
+\end{figure}
+
+\textbf{Signal (E2, E3).} With three real candidates of 0.3 SD, 1.22 of 3 were selected on average among 12.3 selected (false share 0.90); apparent gain +0.170, grouped CV $-0.064$, external $-0.063$. At 0.5 SD, 2.70 of 3 were selected (false share 0.78); CV gain $-0.000$, external +0.019. When the 0.5-SD signal faded with lag ($\tau=2$ y), only 0.37 were selected. With 82/164/328 sets, the null apparent gain fell from +0.143 to +0.088 and +0.053, and true candidates selected (0.3 SD) rose from 1.16 to 2.32 and 2.92 (external gain $-0.059$, $-0.022$, +0.011).
+
+\textbf{Lag (E4).} In 4,000 simulated sets, the matched AUC of the fading marker was 0.803 within 0.5 years of diagnosis, 0.763 (0.5--2 y), 0.655 (2--4 y) and 0.578 (4--6 y); pooled 0.678. In 400 studies of 82 sets the estimates had SD 0.168, 0.090, 0.084 and 0.118, so per-interval estimates at this size are imprecise.
+
+\textbf{Public data (E5).} The three urinary markers were selected in 100\%, 95\% and 79\% of whole-pipeline bootstrap refits, noise columns in 9\% on average (maximum 73\%); the apparent model kept 7 noise columns. AUC was 0.952 apparent, 0.909 bootstrap-corrected and 0.899 by grouped CV; the within-set permutation $p$ was 0.0099 (the minimum with 100 permutations). Noise columns alone gave apparent AUC 0.719 (DeLong $p=3.4\times10^{-5}$ against the base model) but 0.540 by grouped CV. For context, a PancRISK-like model trained on the S1 \texttt{Cohort1} rows had AUC 0.972 for controls vs stage I--II PDAC (28 cases) on \texttt{Cohort2}; Debernardi et al.\ reported 0.936 for that contrast on a different (random) split.
+
+\textbf{Nested tests (E6).} Adding 1 or 3 noise features to a logistic model without selection, DeLong $p<0.05$ occurred in 0.0\% and 0.85\% of replicates and likelihood-ratio $p<0.05$ in 4.6\% and 6.2\%, in line with \cite{demler2012}.
+
+\section{Limitations}
+The simulation uses Gaussian features with simple correlation and our effect sizes; real metabolomics data add batch effects, missingness and skew. Our pipeline kept most screened null candidates (unlike the three kept in the paper), so E1 reflects our settings, not the paper's numbers. The bootstrap used 10 resamples per simulated study and one configuration; .632+ and similar estimators were not evaluated. The within-set permutation also breaks links between candidates and covariates. Set-bootstrap CIs per lag interval under-covered (63.5\%, 92.3\%, 92.5\%, 90.5\% for nominal 95\% in 400 studies; about 6 sets in the first interval). Only 1:1 matching was simulated. E5 uses diagnostic samples, synthetic noise columns and a selected subset of cases (118 of 199). Only independent validation data can show whether a particular published marker set holds.
+
+\section{Usage and related software}
+General resampling frameworks (for example grouped splitters in scikit-learn or \texttt{validate} in the R package rms) give the same protection when the user wraps every data-driven step in the resampled function; nccvalid supplies that wrapper for matched designs, with matched and lag-stratified AUCs. Example: \texttt{grouped\_cv(C, M, F, y, sets)} with covariates \texttt{C}, fixed markers \texttt{M}, candidates \texttt{F}, case indicator \texttt{y} and set ids; or from the shell \texttt{nccvalid validate study.csv --covariates age,sex --markers ca199 --feature-prefix met\_ --cv 5}.
+
+\section{Availability}
+Code (MIT): \url{https://github.com/Decadentry/nccvalid}; archived release: doi:10.5281/zenodo.XXXXXXX. Tests run on Python 3.10--3.12. Data for E5 are fetched by a script from the PLoS Medicine article (CC BY 4.0) and are not redistributed. Research and education use only; not a medical device.
+
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

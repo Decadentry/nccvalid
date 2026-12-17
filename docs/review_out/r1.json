@@ -1,0 +1,35 @@
+{
+  "Summary": "The note presents nccvalid, a Python library that makes a typical biomarker discovery pipeline for matched nested case-control studies (covariate-adjusted screening, stability LASSO over bootstrap resamples of matched sets, unpenalised refit, AUC with DeLong) refittable, so it can be validated by whole-pipeline bootstrap optimism, grouped cross-validation over matched sets and within-set permutation; it also adds within-set (matched) AUC and lag-stratified AUC. Simulations modelled on a published 82-pair metabolomics design show large apparent optimism under the null (apparent AUC 0.856 vs 0.603 external), near-universal DeLong rejection after selection, grouped CV matching external performance on average, and the whole-pipeline bootstrap under-correcting. A public urinary-biomarker dataset with synthetic noise columns serves as a positive control.",
+  "Strengths": [
+    "Correct central design: every data-driven step (screening, lambda choice, stability selection, refit) is re-run inside each resample, with resampling at the matched-set level and bootstrap copies kept in one CV fold.",
+    "Honest reporting of the tool's own weaknesses: bootstrap under-correction, poor study-level agreement of CV with external performance (correlation -0.38), CI undercoverage in a sparse lag stratum.",
+    "External ground truth via 4,000-set new samples from the same generator makes the comparison of estimators meaningful.",
+    "Includes a sanity check (E6) reproducing the known behaviour of DeLong vs likelihood-ratio tests for nested models without selection.",
+    "Clear separation from judging the motivating published study; data not re-analysed."
+  ],
+  "Weaknesses": [
+    "The bootstrap conclusion rests on 10 resamples per study and one configuration; Monte-Carlo error of the per-study corrected estimate is not reported, and no sensitivity to the number of resamples is shown.",
+    "'Removed about a third of the optimism' is ambiguous: it holds for the gain (~35%) but is ~44% for the AUC that the abstract sentence is about.",
+    "Stability selection at 70% retained 10.4 of 12.6 screened null candidates, so the simulated pipeline differs materially from the motivating one (3 selected); E1 therefore characterises the authors' settings, as they admit, which weakens the link to the design it 'resembles'.",
+    "Matched AUC is defined only for comparisons within sets; tie handling and weighting for 1:M sets with varying M are not specified.",
+    "Lag-stratified CI undercoverage (63.5% with ~6 sets) is mentioned only in passing and not carried into Limitations or guidance for users."
+  ],
+  "Originality": 2,
+  "Quality": 3,
+  "Clarity": 3,
+  "Significance": 2,
+  "Questions": [
+    "How does the bootstrap-corrected gain change with 50 or 200 resamples in a subset of studies, and what is the per-study Monte-Carlo SE at B=10?",
+    "Why does the 70% stability threshold retain ~83% of screened null candidates? Is this due to lambda.min with few screened candidates, and does a higher threshold or a fixed-size cap change E1 beyond E1b?",
+    "How are ties handled in matched_auc, and how are sets of different size weighted?",
+    "Is .632+ or a repeated-CV variant planned, given the bootstrap's under-correction?"
+  ],
+  "Limitations": "Gaussian simulations with simple correlation; few bootstrap resamples; single pipeline configuration; synthetic noise columns in the positive control; at-diagnosis rather than pre-diagnostic public data. No societal risks beyond potential misuse as a clinical tool, which the note disclaims.",
+  "Ethical Concerns": false,
+  "Soundness": 3,
+  "Presentation": 3,
+  "Contribution": 2,
+  "Overall": 6,
+  "Confidence": 4,
+  "Decision": "Accept"
+}

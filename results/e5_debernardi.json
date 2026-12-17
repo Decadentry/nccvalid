@@ -1,0 +1,150 @@
+{
+ "n_rows": 590,
+ "counts": {
+  "Cohort1_1": 81,
+  "Cohort1_2": 89,
+  "Cohort1_3": 162,
+  "Cohort2_1": 102,
+  "Cohort2_2": 119,
+  "Cohort2_3": 37
+ },
+ "pancrisk_like": {
+  "train_cohort": "Cohort1",
+  "test_cohort": "Cohort2",
+  "n_train": 243,
+  "n_train_cases": 162,
+  "n_test": 139,
+  "n_test_cases": 37,
+  "auc_train": 0.8979576284103034,
+  "auc_test": 0.9636989931107578,
+  "auc_test_stage_I_II_vs_controls": 0.9723389355742297,
+  "n_test_stage_I_II": 28
+ },
+ "matched": {
+  "n_sets": 118,
+  "caliper_years": 5.0,
+  "n_cases_available": 199,
+  "n_controls_available": 183
+ },
+ "bootstrap": {
+  "apparent": {
+   "auc_full": 0.9523125538638322,
+   "auc_base": 0.5250646365986785,
+   "dauc": 0.42724791726515365,
+   "mauc_full": 0.9491525423728814,
+   "mauc_base": 0.538135593220339
+  },
+  "optimism": {
+   "auc_full": 0.04282102844010342,
+   "auc_base": 0.019568371157713305,
+   "dauc": 0.02325265728239012,
+   "mauc_full": 0.042711864406779675,
+   "mauc_base": 0.016186440677966103
+  },
+  "corrected": {
+   "auc_full": 0.9094915254237288,
+   "auc_base": 0.5054962654409653,
+   "dauc": 0.40399525998276353,
+   "mauc_full": 0.9064406779661017,
+   "mauc_base": 0.5219491525423728
+  },
+  "n_boot": 100,
+  "apparent_delong_p": 3.0122565528922574e-27,
+  "apparent_selected": [
+   "log_lyve1",
+   "log_reg1b",
+   "log_tff1",
+   "noise_16",
+   "noise_34",
+   "noise_41",
+   "noise_55",
+   "noise_65",
+   "noise_76",
+   "noise_89"
+  ],
+  "selection_frequency_markers": {
+   "log_lyve1": 1.0,
+   "log_reg1b": 0.95,
+   "log_tff1": 0.79
+  },
+  "selection_frequency_noise_max": 0.73,
+  "selection_frequency_noise_mean": 0.09144329896907218
+ },
+ "grouped_cv": {
+  "auc_full": 0.898822177535191,
+  "auc_base": 0.49191324332088476,
+  "dauc": 0.40690893421430624,
+  "mauc_full": 0.9067796610169492,
+  "mauc_base": 0.5177966101694915,
+  "n_repeats": 5,
+  "n_folds": 5
+ },
+ "permutation_features": {
+  "observed": {
+   "auc_full": 0.9523125538638322,
+   "dauc": 0.42724791726515365,
+   "mauc_full": 0.9491525423728814,
+   "n_selected": 10
+  },
+  "null_mean": {
+   "auc_full": 0.6921983625395001,
+   "dauc": 0.1671337259408216,
+   "mauc_full": 0.6876271186440678,
+   "n_selected": 5.49
+  },
+  "null_q95": {
+   "auc_full": 0.7622665900603275,
+   "dauc": 0.237201953461649,
+   "mauc_full": 0.7711864406779662,
+   "n_selected": 10.0
+  },
+  "p": {
+   "auc_full": 0.009900990099009901,
+   "dauc": 0.009900990099009901,
+   "mauc_full": 0.009900990099009901
+  },
+  "n_perm": 100
+ },
+ "noise_only": {
+  "apparent": {
+   "auc_full": 0.7188307957483482,
+   "auc_base": 0.5250646365986785,
+   "dauc": 0.19376615914966966,
+   "mauc_full": 0.7288135593220338,
+   "mauc_base": 0.538135593220339
+  },
+  "corrected": {
+   "auc_full": 0.572686727951738,
+   "auc_base": 0.5018694340706693,
+   "dauc": 0.07081729388106871,
+   "mauc_full": 0.5931355932203389,
+   "mauc_base": 0.5207203389830508
+  },
+  "apparent_delong_p": 3.4253069792095957e-05,
+  "n_selected": 7,
+  "cv": {
+   "auc_full": 0.539873599540362,
+   "auc_base": 0.5000143636885952,
+   "dauc": 0.039859235851766726,
+   "mauc_full": 0.5661016949152542,
+   "mauc_base": 0.5245762711864407,
+   "n_repeats": 5,
+   "n_folds": 5
+  }
+ },
+ "matched_auc_single_markers": {
+  "log_lyve1": 0.847457627118644,
+  "log_reg1b": 0.8305084745762712,
+  "log_tff1": 0.8559322033898306
+ },
+ "pipeline": {
+  "alpha": 0.05,
+  "stability_boot": 100,
+  "stability": 0.7,
+  "n_lambda": 15,
+  "cv_folds": 5,
+  "max_selected": null,
+  "lambda_rule": "min"
+ },
+ "source": "Debernardi et al. PLoS Med 2020;17(12):e1003489, S1 Data, CC BY 4.0"
+}

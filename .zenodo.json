@@ -1,0 +1,14 @@
+{
+  "title": "nccvalid: honest internal validation of biomarker discovery in matched nested case-control studies",
+  "upload_type": "software",
+  "description": "Python library and CLI that re-runs a whole biomarker discovery pipeline (covariate-adjusted screening, LASSO stability selection, final logistic model) inside resamples of matched sets: bootstrap optimism, grouped cross-validation, within-set permutation null, matched (within-set) AUC, lag-time-stratified AUC, nested-model tests and a design simulator. Motivated by the pre-diagnostic metabolomics design of Borgmästars et al. (J Gastrointest Oncol 2024); demonstrated on simulations and on public urinary biomarker data (Debernardi et al., PLoS Med 2020, CC BY 4.0). Independent code, not affiliated with or endorsed by the authors. Research and education use only; not a medical device.",
+  "creators": [
+    {"name": "Boustani Hezarani, Hossein", "affiliation": "Decadentry", "orcid": "0009-0007-8481-0498"}
+  ],
+  "keywords": ["biomarker discovery", "nested case-control", "internal validation", "optimism", "AUC", "LASSO", "early detection", "pancreatic cancer"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.21037/jgo-23-930", "relation": "references", "scheme": "doi", "resource_type": "publication-article"},
+    {"identifier": "10.1371/journal.pmed.1003489", "relation": "references", "scheme": "doi", "resource_type": "publication-article"}
+  ]
+}

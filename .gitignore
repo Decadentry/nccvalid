@@ -1,0 +1,13 @@
+data/
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+docs/note/*.aux
+docs/note/*.log
+docs/note/*.fls
+docs/note/*.fdb_latexmk
+docs/note/*.out
+docs/note/*.bbl
+docs/note/*.blg

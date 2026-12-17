@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the original paper below."
+title: "nccvalid: honest internal validation of biomarker discovery in matched nested case-control studies"
+version: 1.0.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/Decadentry/nccvalid"
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+keywords:
+  - biomarker discovery
+  - nested case-control
+  - internal validation
+  - optimism
+  - AUC
+  - early detection
+  - pancreatic cancer
+references:
+  - type: article
+    title: "Metabolomics for early pancreatic cancer detection in plasma samples from a Swedish prospective population-based biobank"
+    authors:
+      - family-names: "Borgmästars"
+        given-names: "E"
+      - family-names: "Jacobson"
+        given-names: "S"
+      - family-names: "Simm"
+        given-names: "M"
+      - name: "et al."
+      - family-names: "Franklin"
+        given-names: "O"
+      - family-names: "Sund"
+        given-names: "M"
+    journal: "Journal of Gastrointestinal Oncology"
+    year: 2024
+    volume: 15
+    issue: 2
+    start: 755
+    end: 767
+    doi: "10.21037/jgo-23-930"
+  - type: article
+    title: "A combination of urinary biomarker panel and PancRISK score for earlier detection of pancreatic cancer: A case-control study"
+    authors:
+      - family-names: "Debernardi"
+        given-names: "S"
+      - name: "et al."
+    journal: "PLoS Medicine"
+    year: 2020
+    doi: "10.1371/journal.pmed.1003489"

@@ -1,0 +1,72 @@
+{
+  "Summary": "nccvalid is a Python library that makes a common biomarker selection pipeline for matched nested case-control studies refittable so that it can be validated by whole-pipeline set-level bootstrap, grouped CV and within-set permutation, with matched and lag-stratified AUCs. Simulations and a public-data positive control show large apparent optimism under the null, invalid DeLong testing after selection, grouped CV tracking external performance on average, and under-correction by a 10-resample whole-pipeline bootstrap.",
+  "Strengths": [
+    "Methodologically correct whole-pipeline, set-level resampling with external ground truth in simulations.",
+    "Candid reporting of the tool's own limitations (bootstrap under-correction, poor per-study CV agreement, CI undercoverage).",
+    "Clear main result (Table 1, Fig. 1) and useful ablations; open code with a licence-respecting data fetch script."
+  ],
+  "Weaknesses": [
+    "Bootstrap conclusions rest on 10 resamples per study and no Monte-Carlo SEs are given for any simulation summary.",
+    "No positioning against existing software, no usage example, and missing core references (stability selection, .632+, matched-design ROC).",
+    "Presentation issues: placeholder DOI, ambiguous 'about a third of the optimism', unexplained process remarks, E2-E4 packed into prose, loaded 'honest' in the title.",
+    "Simulated pipeline keeps most screened nulls, so E1 is only loosely tied to the design it resembles; only 1:1 matching evaluated; no runtime reported."
+  ],
+  "Originality": 2,
+  "Quality": 3,
+  "Clarity": 3,
+  "Significance": 2,
+  "Questions": [
+    "What are the Monte-Carlo SEs and how sensitive is the bootstrap result to B?",
+    "What does nccvalid add over existing grouped/nested resampling tools?",
+    "How are ties and unequal set sizes handled in matched_auc?"
+  ],
+  "Limitations": "Gaussian simulation assumptions, one pipeline configuration, few bootstrap resamples, synthetic noise in the real-data control, at-diagnosis samples. Minimal societal risk; disclaimer present.",
+  "Ethical Concerns": false,
+  "Soundness": 3,
+  "Presentation": 3,
+  "Contribution": 2,
+  "Overall": 6,
+  "Confidence": 4,
+  "Decision": "Accept",
+  "ensemble_size": 3,
+  "ensemble_scores": [
+    {
+      "Originality": 2,
+      "Quality": 3,
+      "Clarity": 3,
+      "Significance": 2,
+      "Soundness": 3,
+      "Presentation": 3,
+      "Contribution": 2,
+      "Overall": 6,
+      "Confidence": 4
+    },
+    {
+      "Originality": 2,
+      "Quality": 3,
+      "Clarity": 3,
+      "Significance": 3,
+      "Soundness": 3,
+      "Presentation": 3,
+      "Contribution": 3,
+      "Overall": 6,
+      "Confidence": 4
+    },
+    {
+      "Originality": 2,
+      "Quality": 3,
+      "Clarity": 2,
+      "Significance": 2,
+      "Soundness": 3,
+      "Presentation": 2,
+      "Contribution": 2,
+      "Overall": 5,
+      "Confidence": 4
+    }
+  ],
+  "ensemble_decisions": [
+    "Accept",
+    "Accept",
+    "Accept"
+  ]
+}

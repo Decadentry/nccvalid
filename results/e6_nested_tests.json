@@ -1,0 +1,12 @@
+{
+ "n164_add1": {
+  "reps": 2000,
+  "delong_type1_at_0.05": 0.0,
+  "lrt_type1_at_0.05": 0.046
+ },
+ "n164_add3": {
+  "reps": 2000,
+  "delong_type1_at_0.05": 0.0085,
+  "lrt_type1_at_0.05": 0.0615
+ }
+}

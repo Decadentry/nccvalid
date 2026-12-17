@@ -1,0 +1,10 @@
+{
+ "apparent.auc_full": 0.003625368559352896,
+ "apparent.dauc": 0.004496469048190885,
+ "boot_corrected.auc_full": 0.004363014960554043,
+ "boot_corrected.dauc": 0.004925086763731187,
+ "cv.auc_full": 0.004513226015145603,
+ "cv.dauc": 0.004403267901966487,
+ "external.auc_full": 0.0025662175477738293,
+ "external.dauc": 0.00223290996632442
+}
