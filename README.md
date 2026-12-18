@@ -1,7 +1,7 @@
 # nccvalid
 
 [![tests](https://github.com/Decadentry/nccvalid/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/nccvalid/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25395148.svg)](https://doi.org/10.5281/zenodo.25395148)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.10-3.12](https://img.shields.io/badge/python-3.10--3.12-blue)
 
@@ -179,11 +179,12 @@ python experiments/make_figures.py
 ```
 
 ## How to cite
-Cite the software (see `CITATION.cff`; DOI on Zenodo) and the source paper:
+Cite the software (version DOI [10.5281/zenodo.25395148](https://doi.org/10.5281/zenodo.25395148); all versions [10.5281/zenodo.25395147](https://doi.org/10.5281/zenodo.25395147); see `CITATION.cff`) and the source paper:
 Borgmästars E, Jacobson S, Simm M, et al. Metabolomics for early pancreatic cancer detection in plasma
 samples from a Swedish prospective population-based biobank. *J Gastrointest Oncol* 2024;15(2):755-767.
 doi:10.21037/jgo-23-930. If you use the E5 data, also cite Debernardi S, et al. *PLoS Med*
 2020;17(12):e1003489. doi:10.1371/journal.pmed.1003489.
+A short technical note is in `docs/technical_note.pdf` and on Zenodo: [10.5281/zenodo.25395188](https://doi.org/10.5281/zenodo.25395188).
 
 ## Acknowledgements
 Motivated by the study design of Borgmästars et al. (Umeå University); public data from Debernardi,
